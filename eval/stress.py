@@ -1,4 +1,4 @@
-"""Additional blind scoring pass after rules freeze; no tuning on these images."""
+"""Original stress scenarios, retained as regression tests after the v2 changes."""
 import json, time
 from fixtures import render,HERE
 from evaluate import request,assess

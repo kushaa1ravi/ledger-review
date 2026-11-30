@@ -23,24 +23,78 @@ function control(label,key,row,opts,onchange){
  else if(key==='date')field.type='date'; else if(key==='value')field.inputMode='decimal';
  field.value=row[key]||'';field.addEventListener('change',()=>onchange(field.value));lab.append(field);return lab;
 }
+function evidenceFigure(row, heading){
+ const doc=documents[row.document_index];
+ const figure=node('figure',undefined,'evidence-source');
+ figure.append(node('figcaption',heading),node('span',doc?.name||'Source unavailable','evidence-name'));
+ figure.append(node('blockquote',(row.source_line?'OCR line '+row.source_line+': ':'')+(row.source_text||row.source),'ocr-line'));
+ const url=preview[row.document_index];
+ if(url){
+   const img=node('img');img.src=url;img.alt='Original screenshot: '+doc.name;img.loading='lazy';
+   const link=node('a','Open original image','original-image');link.href=url;link.target='_blank';link.rel='noopener';
+   figure.append(img,link);
+ }else{
+   figure.append(node('small','No image in this demo. Upload fictional PNGs to compare originals.'));
+ }
+ return figure;
+}
+function reviewEvidence(row, index){
+ const match=row.match_review, currencyMissing=row.currency_evidence==='needs_confirmation';
+ if(!match&&!currencyMissing)return null;
+ const panel=node('aside',undefined,'review-evidence');
+ const title=node('h3','Check the source');title.id='evidence-title-'+index;
+ panel.setAttribute('aria-labelledby',title.id);
+ panel.append(title);
+ if(currencyMissing)panel.append(node('p','Currency needs verification: the posted line has an amount but no visible INR, Rs or ₹ marker. Confirm only if the original shows it is in INR.','review-reason'));
+ if(match){
+   const related=rows[match.row_index], ref=related?.ref;
+   const reason=match.type==='reference'
+     ? 'Matching reference '+(ref||'')+': both rows show the same posted amount and reference. Keep only one if they are the same payment.'
+     : 'Possible overlap: another screenshot has the same merchant, date and amount, but no matching reference. Check both originals before keeping both.';
+   panel.append(node('p',reason,'review-reason'));
+ }
+ const sources=node('div',undefined,'evidence-sources');
+ sources.append(evidenceFigure(row,'This row'));
+ if(match&&rows[match.row_index])sources.append(evidenceFigure(rows[match.row_index],'Compare with row '+(match.row_index+1)));
+ panel.append(sources);
+ return panel;
+}
 function renderRows(){
  $('rows').replaceChildren();rows.forEach((r,i)=>{
    const box=node('article',undefined,'row');box.dataset.state=r.state;
    box.append(node('strong',String(i+1).padStart(2,'0')+' · '+({pending:'Needs review',accepted:'Confirmed',duplicate:'Possible duplicate · blocked',excluded:'Excluded'}[r.state])));
-   const grid=node('div',undefined,'row-grid');
-   for(const [l,k,o] of [['Description','label'],['Amount (INR)','value'],['Evidence type','kind',kinds],['Date','date'],['Reference','ref']])
+   const editor=node('div',undefined,'row-editor'),grid=node('div',undefined,'row-grid');
+   const comparison=reviewEvidence(r,i);
+   const layout=node('div',undefined,comparison?'review-layout':'row-layout');
+   if(comparison)layout.append(comparison);
+   layout.append(editor);box.append(layout);
+   for(const [l,k,o] of [['Description','label'],[r.currency_evidence==='needs_confirmation'?'Amount (currency unverified)':'Amount (INR)','value'],['Evidence type','kind',kinds],['Date','date'],['Reference','ref']])
      grid.append(control(l,k,r,o,v=>{if(r[k]!==v){r[k]=v;r.provenance='user-confirmed edit';if(r.state==='accepted'){r.state='pending';box.dataset.state=r.state;box.firstChild.textContent=String(i+1).padStart(2,'0')+' · Needs review';}update();}}));
-   box.append(grid,node('p',r.source,'evidence'));if(r.warning)box.append(node('p',r.warning,'warn'));
-   const actions=node('div',undefined,'inline'),accept=node('button',r.state==='duplicate'?'Confirm as distinct':'Confirm row'),remove=node('button','Exclude');
+   editor.append(grid);
+   if(!comparison)editor.append(node('p',r.source,'evidence'));
+   if(r.warning)editor.append(node('p',r.warning,'warn'));
+   const actions=node('div',undefined,'inline row-actions'),accept=node('button',r.state==='duplicate'?'Confirm as distinct':'Confirm row','primary'),edit=node('button','Edit row'),remove=node('button','Exclude');
+   edit.onclick=()=>grid.querySelector('input').focus();
+   let currencyCheck;
+   if(r.currency_evidence==='needs_confirmation'){
+     const lab=node('label',' I verified this amount is in INR'), field=node('input');
+     field.type='checkbox';field.checked=Boolean(r.currency_confirmed);
+     lab.className='currency-check';lab.prepend(field);editor.append(lab);currencyCheck=field;
+   }
    const rowErrors=node('p',undefined,'warn');rowErrors.setAttribute('aria-live','polite');
    accept.onclick=()=>{if(cents(r.value)===null||!r.label.trim()){rowErrors.textContent='Enter a valid amount and description before confirming.';return;}
-     if(r.kind.startsWith('posted_')&&rows.some((q,j)=>j!==i&&q.state==='accepted'&&q.kind===r.kind&&cents(q.value)===cents(r.value)&&(
-       (r.ref.trim()&&r.ref.trim().toLowerCase()===q.ref.trim().toLowerCase())||(!r.ref.trim()&&!q.ref.trim()&&r.date&&r.date===q.date&&r.merchant&&r.merchant.toLowerCase()===q.merchant.toLowerCase())))){
+     if(currencyCheck&&!currencyCheck.checked){rowErrors.textContent='Verify the currency against the original before confirming this INR row.';return;}
+     if(r.kind.startsWith('posted_')&&r.ref.trim()&&rows.some((q,j)=>j!==i&&q.state==='accepted'&&q.kind===r.kind&&cents(q.value)===cents(r.value)&&
+       r.ref.trim().toLowerCase()===q.ref.trim().toLowerCase()&&
+       (!r.date||!q.date||q.date===r.date)&&
+       (!r.merchant||!q.merchant||r.merchant.trim().toLowerCase()===q.merchant.trim().toLowerCase()))){
        rowErrors.textContent='A matching posted row is already confirmed. Verify and distinguish the references before confirming both.';return;}
      if(r.state==='duplicate'&&!window.confirm('Verify that this represents a distinct transaction before confirming. Continue?'))return;
+     if(r.needs_duplicate_review&&!window.confirm('A similar payment appears in another screenshot. Confirm only if you checked that this is not an overlap.'))return;
+     if(currencyCheck){r.currency_confirmed=true;r.provenance=r.provenance.replace(/; INR user-confirmed$/, '')+'; INR user-confirmed';}
      r.state='accepted';renderRows();update();};
    remove.onclick=()=>{r.state='excluded';renderRows();update();};
-   actions.append(accept,remove);box.append(actions,rowErrors);$('rows').append(box);
+   actions.append(accept,edit,remove);editor.append(actions,rowErrors);$('rows').append(box);
  });
 }
 const safe=s=>String(s||'Unknown').replace(/[\r\n]+/g,' ').replaceAll('|','\\|').replace(/[<>]/g,c=>c==='<'?'&lt;':'&gt;');

@@ -5,3 +5,5 @@ __pycache__/
 .env
 local-data/
 purchase-ledger.md
+
+/eval/holdout-screenshots/

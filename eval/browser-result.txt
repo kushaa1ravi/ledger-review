@@ -1,1 +1,3 @@
 PASS: mobile-width browser upload, OCR, review, estimate separation, duplicate block, missing date, refund, Markdown download, timing, local-only network, clear, synthetic demo.
+PASS: bare amount blocked until INR confirmation; legitimate equal rows both export; cross-screenshot matches require acknowledgement.
+PASS: flagged-row source evidence, duplicate comparison, edit and exclude, and guarded export at 390px and 1280px.

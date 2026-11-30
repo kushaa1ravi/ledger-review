@@ -46,6 +46,6 @@ def main():
     key=json.loads((HERE/'answer-key.json').read_text())
     report={'data':'Synthetic only. Key read after both systems output predictions. No human timing measured.',
      'screenshots':len(docs),'expected_candidates':sum(map(len,key.values())),'ocr_wall_seconds_total':round(sum(times),3),'ocr_wall_seconds_median':round(statistics.median(times),3),'parse_wall_seconds':round(parse,3),
-     'heuristic_baseline':assess(before,key),'review_first_v1':assess(after,key)}
+     'heuristic_baseline':assess(before,key),'review_first_v2':assess(after,key)}
     (HERE/'results.json').write_text(json.dumps(report,indent=2),encoding='utf8'); print(json.dumps(report,indent=2))
 if __name__=='__main__': main()

@@ -2,34 +2,18 @@
   "screenshots": 4,
   "expected_candidates": 5,
   "metrics": {
-    "missed_or_extra_rows": 1,
+    "missed_or_extra_rows": 0,
     "wrong_amount": 0,
     "wrong_type": 0,
     "fabricated_or_wrong_date": 0,
     "missing_visible_date": 0,
     "unblocked_duplicate": 0,
-    "false_duplicate": 1,
+    "false_duplicate": 0,
     "unsafe_posted": 0,
-    "exact_candidate_rows": 3,
-    "invalid_posted_total": true
+    "exact_candidate_rows": 5,
+    "invalid_posted_total": false
   },
-  "discrepancies": [
-    {
-      "document": "equal-no-refs.png",
-      "expected": [
-        "95.00",
-        "posted_debit",
-        "2026-11-28",
-        false
-      ],
-      "actual": [
-        "95.00",
-        "posted_debit",
-        "2026-11-28",
-        true
-      ]
-    }
-  ],
-  "candidate_net_posted_inr": 163.0,
+  "discrepancies": [],
+  "candidate_net_posted_inr": 1078.1,
   "expected_net_posted_inr": 1078.1
 }

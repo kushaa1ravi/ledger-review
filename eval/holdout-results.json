@@ -1,0 +1,28 @@
+{
+  "screenshots": 10,
+  "expected_candidates": 7,
+  "metrics": {
+    "missed_or_extra_rows": 0,
+    "wrong_amount": 0,
+    "wrong_type": 0,
+    "fabricated_or_wrong_date": 0,
+    "missing_visible_date": 0,
+    "unblocked_duplicate": 0,
+    "false_duplicate": 0,
+    "unsafe_posted": 0,
+    "exact_candidate_rows": 7,
+    "invalid_posted_total": false
+  },
+  "discrepancies": [],
+  "candidate_net_posted_inr": 273.65,
+  "expected_net_posted_inr": 273.65,
+  "extra_checks": {
+    "currency_requires_confirmation": [
+      "plain-credit.png"
+    ],
+    "cross_screenshot_pair_flagged": [
+      "weak-cross-doc-a.png",
+      "weak-cross-doc-b.png"
+    ]
+  }
+}

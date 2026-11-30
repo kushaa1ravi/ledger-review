@@ -1,0 +1,12 @@
+{
+  "plain-credit.png": [["121.55","posted_credit","2026-12-02",false]],
+  "foreign-currency.png": [],
+  "merchant-decimal.png": [["99.50","posted_debit",null,false]],
+  "amount-followed-by-breakdown.png": [],
+  "pending-bare.png": [["30.60","posted_debit",null,false]],
+  "same-ref-new-date-a.png": [["105.00","posted_debit","2026-12-02",false]],
+  "same-ref-new-date-b.png": [["105.00","posted_debit","2026-12-03",false]],
+  "weak-cross-doc-a.png": [["27.55","posted_debit","2026-12-02",false]],
+  "weak-cross-doc-b.png": [["27.55","posted_debit","2026-12-02",false]],
+  "legacy-token-in-label.png": []
+}
