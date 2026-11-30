@@ -1,0 +1,198 @@
+{
+ "environment": {
+  "node": "v22.23.5",
+  "platform": "linux 6.18.44-fc-v880",
+  "cpus": 4,
+  "chromium": "158.0.8127.36",
+  "generated": "2026-11-30"
+ },
+ "counts": {
+  "PASS": 4,
+  "FAIL": 10,
+  "INFO": 1
+ },
+ "checks": [
+  {
+   "id": "B0",
+   "status": "PASS",
+   "severity": "high",
+   "check": "baseline smoke (port of eval/browser_test.py) at 390 px width",
+   "expected": "7 rows, net ₹1692.75, duplicate blocked, local-only, no errors",
+   "observed": {
+    "rows": 7,
+    "net": "Net posted outflow: ₹1692.75",
+    "duplicateBlocked": true,
+    "localOnly": true,
+    "noHorizontalScroll": true,
+    "errors": []
+   }
+  },
+  {
+   "id": "B1",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "truncated PNG in a batch: user sees an actionable message",
+   "expected": "message naming the file and the problem",
+   "observed": {
+    "status": "1 screenshot(s) read. half-synced.png: Failed to fetch",
+    "rows": 1
+   }
+  },
+  {
+   "id": "B2",
+   "status": "PASS",
+   "severity": "low",
+   "check": "11 MB screenshot: 413 message reaches the browser",
+   "expected": "\"Choose an image under 10 MB.\"",
+   "observed": "0 screenshot(s) read. big-capture.png: Choose an image under 10 MB. empty.png: Choose an image under 10 MB."
+  },
+  {
+   "id": "B3",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "0-byte file gets an accurate message",
+   "expected": "not \"under 10 MB\"",
+   "observed": "0 screenshot(s) read. big-capture.png: Choose an image under 10 MB. empty.png: Choose an image under 10 MB."
+  },
+  {
+   "id": "B4",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "batch containing one 19.7 MP scrolling statement keeps rows from the other screenshots",
+   "expected": "rows for bank.png and refund.png",
+   "observed": {
+    "seconds": 16.059,
+    "status": "Could not read the input. Use PNG, JPEG or WebP under 20 megapixels.",
+    "rows": 0
+   }
+  },
+  {
+   "id": "B5",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "12 phone statements (360 rows): Confirm click stays under 100 ms",
+   "expected": "< 100 ms",
+   "observed": {
+    "initialRenderMs": 57,
+    "medianClickMs": 154,
+    "worstClickMs": 185,
+    "domNodes": 8738
+   }
+  },
+  {
+   "id": "B6",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "12 long statements (2280 rows): Confirm click stays under 100 ms",
+   "expected": "< 100 ms",
+   "observed": {
+    "initialRenderMs": 220,
+    "medianClickMs": 912,
+    "worstClickMs": 1108,
+    "domNodes": 54818
+   }
+  },
+  {
+   "id": "B7",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "after confirming a manual ₹95 posted row, confirming the equal OCR row gives feedback (block or confirm)",
+   "expected": "no page error; row confirmed or a message shown",
+   "observed": {
+    "summary": "1 confirmed · 1 pending · 0 suspected duplicate · 0 excluded",
+    "rowMessage": "",
+    "pageErrors": [
+     "TypeError: Cannot read properties of undefined (reading 'toLowerCase')"
+    ]
+   }
+  },
+  {
+   "id": "B8",
+   "status": "PASS",
+   "severity": "high",
+   "check": "hostile file name and OCR text: no script runs, Markdown table keeps 6 columns",
+   "expected": "no dialog, 6 cells",
+   "observed": {
+    "scriptRan": false,
+    "cellsPerRow": [
+     6
+    ],
+    "errors": []
+   }
+  },
+  {
+   "id": "B9",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "OCR text cannot place a live link in the exported Markdown",
+   "expected": "no \"](javascript:\" in export",
+   "observed": true
+  },
+  {
+   "id": "B10",
+   "status": "PASS",
+   "severity": "medium",
+   "check": "Clear / synthetic demo while OCR is in flight: no stale rows",
+   "expected": "reset 0 rows, demo 4 rows",
+   "observed": {
+    "afterReset": 0,
+    "afterDemo": 4,
+    "errors": []
+   }
+  },
+  {
+   "id": "B11",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "keyboard focus stays in the review list after Confirm (Enter)",
+   "expected": "focus inside #rows",
+   "observed": "BODY"
+  },
+  {
+   "id": "B12",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "wrong TESSERACT_CMD: UI shows the setup help, not a network error",
+   "expected": "mentions Tesseract",
+   "observed": "0 screenshot(s) read. bank.png: Failed to fetch"
+  },
+  {
+   "id": "B13",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "two tabs each extracting 5 screenshots at once, default environment",
+   "expected": "both tabs: 5 read, 7 rows, < 10 s",
+   "observed": [
+    {
+     "seconds": 99.19,
+     "status": "3 screenshot(s) read. checkout.png: OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image. bank.png: OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image.",
+     "rows": 3
+    },
+    {
+     "seconds": 99.19,
+     "status": "4 screenshot(s) read. bank.png: OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image.",
+     "rows": 6
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "status": "INFO",
+   "severity": "info",
+   "check": "two tabs each extracting 5 screenshots at once, OMP_THREAD_LIMIT=1 (control)",
+   "expected": "both tabs: 5 read, 7 rows, < 10 s",
+   "observed": [
+    {
+     "seconds": 1.176,
+     "status": "5 screenshot(s) read.",
+     "rows": 7
+    },
+    {
+     "seconds": 1.143,
+     "status": "5 screenshot(s) read.",
+     "rows": 7
+    }
+   ]
+  }
+ ]
+}

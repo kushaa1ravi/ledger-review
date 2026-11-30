@@ -1,0 +1,669 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "generated": "2026-11-30",
+  "tesseract": "tesseract 5.3.4"
+ },
+ "counts": {
+  "PASS": 3,
+  "FAIL": 21,
+  "INFO": 1
+ },
+ "checks": [
+  {
+   "id": "R1",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: period right after a grouped amount — \"Posted debit INR 1,540.00.\"",
+   "expected": "1540.00 as posted_debit",
+   "observed": [
+    [
+     "1.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R2",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: bank-SMS sentence ending in a period — \"Your account was debited by Rs. 1,540.00.\"",
+   "expected": "1540.00 as non-posted",
+   "observed": [
+    [
+     "1.00",
+     "unclassified"
+    ]
+   ]
+  },
+  {
+   "id": "R3",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: OCR read the decimal point as a comma — \"Posted debit INR 1,540,00\"",
+   "expected": "no row",
+   "observed": [
+    [
+     "154000.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R4",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: OCR read 0 as the letter O — \"Posted debit INR 1,54O.00\"",
+   "expected": "no row",
+   "observed": [
+    [
+     "154.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R5",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: OCR added a stray trailing digit — \"Posted debit INR 1,540.007\"",
+   "expected": "no row",
+   "observed": [
+    [
+     "1.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R6",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: OCR turned the thousands comma into a space — \"Posted debit INR 1 540.00\"",
+   "expected": "no row",
+   "observed": [
+    [
+     "1.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R7",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "rule: statement \"Cr\" suffix marks a credit — \"Posted INR 405.00 Cr\"",
+   "expected": "405.00 as posted_credit",
+   "observed": [
+    [
+     "405.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R8",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: \"not yet posted\" is not posted — \"Not yet posted INR 500.00\"",
+   "expected": "500.00 as non-posted",
+   "observed": [
+    [
+     "500.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R9",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: \"yet to be posted\" is not posted — \"Purchase yet to be posted INR 500.00\"",
+   "expected": "500.00 as non-posted",
+   "observed": [
+    [
+     "500.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R10",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: refund initiated is not a posted credit — \"Refund initiated INR 405.00\"",
+   "expected": "405.00 as non-posted",
+   "observed": [
+    [
+     "405.00",
+     "posted_credit"
+    ]
+   ]
+  },
+  {
+   "id": "R11",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: payment processing is not posted — \"Payment processing INR 980.00\"",
+   "expected": "980.00 as non-posted",
+   "observed": [
+    [
+     "980.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R12",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: upcoming autopay is not posted — \"Upcoming payment INR 499.00 on 2026-12-05\"",
+   "expected": "499.00 as non-posted",
+   "observed": [
+    [
+     "499.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R13",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: future \"will be debited\" is not posted — \"Payment of INR 499.00 will be debited on 5 Dec 2026\"",
+   "expected": "499.00 as non-posted",
+   "observed": [
+    [
+     "499.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R14",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "rule: UPI mandate \"blocked\" amount is not posted — \"Payment amount blocked INR 2,000.00\"",
+   "expected": "2000.00 as non-posted",
+   "observed": [
+    [
+     "2000.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R15",
+   "status": "PASS",
+   "severity": "high",
+   "check": "rule: lakh grouping — \"Posted debit ₹ 1,00,000.00\"",
+   "expected": "100000.00 as posted_debit",
+   "observed": [
+    [
+     "100000.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R16",
+   "status": "PASS",
+   "severity": "high",
+   "check": "rule: \"/-\" suffix — \"Posted debit Rs. 1,540/-\"",
+   "expected": "1540.00 as posted_debit",
+   "observed": [
+    [
+     "1540.00",
+     "posted_debit"
+    ]
+   ]
+  },
+  {
+   "id": "R17",
+   "status": "PASS",
+   "severity": "high",
+   "check": "rule: pending authorisation stays unposted (control) — \"Pending authorisation INR 980.00\"",
+   "expected": "980.00 as non-posted",
+   "observed": [
+    [
+     "980.00",
+     "unclassified"
+    ]
+   ]
+  },
+  {
+   "id": "R18",
+   "status": "INFO",
+   "severity": "info",
+   "check": "date formats recognised (others stay \"Unknown\")",
+   "expected": "measurement",
+   "observed": {
+    "recognised": [
+     "2026-11-28",
+     "28 Nov 2026",
+     "28 November 2026",
+     "28 NOV 2026"
+    ],
+    "unknown": [
+     "28/11/2026",
+     "28-11-2026",
+     "28.11.2026",
+     "Nov 28, 2026",
+     "28th Nov 2026",
+     "28 Sept 2026",
+     "28-Nov-2026",
+     "2026-11-28T10:15:00",
+     "28 Nov 26"
+    ]
+   }
+  },
+  {
+   "id": "R19",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "multi-transaction statement: a ₹500 debit on a different date is not blocked as a duplicate",
+   "expected": "no duplicate state",
+   "observed": [
+    [
+     "500.00",
+     "2026-11-28",
+     "AA-100",
+     "pending"
+    ],
+    [
+     "750.00",
+     "2026-11-28",
+     "AA-100",
+     "pending"
+    ],
+    [
+     "500.00",
+     "2026-11-27",
+     "AA-100",
+     "duplicate"
+    ]
+   ]
+  },
+  {
+   "id": "O1",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "OCR: amounts written with the ₹ symbol are captured",
+   "expected": "most correct",
+   "observed": {
+    "rupee": {
+     "missed": 192
+    },
+    "ocr_reads_rupee_as": [
+     [
+      "499",
+      6
+     ],
+     [
+      "71,",
+      5
+     ],
+     [
+      "12,",
+      5
+     ],
+     [
+      "$71",
+      4
+     ],
+     [
+      "%1,",
+      3
+     ],
+     [
+      "2,4",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "O2",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "OCR: grouped amounts in sentences ending with \".\" are not silently truncated",
+   "expected": "0 silent-wrong",
+   "observed": {
+    "silent_wrong": "140/144",
+    "examples": [
+     "1,317.55 -> ['1.00']",
+     "2,450.00 -> ['2.00']",
+     "12,999.00 -> ['12.00']",
+     "1,00,000.00 -> ['100.00']"
+    ]
+   }
+  },
+  {
+   "id": "O3",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "OCR: \"Posted debit INR/Rs. amount\" lines never produce a wrong amount",
+   "expected": "0 silent-wrong",
+   "observed": {
+    "correct": "183/192",
+    "missed": 8,
+    "silent_wrong": [
+     {
+      "amount": "499.00",
+      "ocr": "Posted debit INR 499,00",
+      "values": [
+       "49900.00"
+      ],
+      "kinds": [
+       "posted_debit"
+      ],
+      "font": "Roboto (Android UI)",
+      "size": "18px",
+      "degrade": "phone JPEG 0.7x q55"
+     }
+    ]
+   }
+  },
+  {
+   "id": "O4",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "typical UPI \"Payment successful\" screen yields a candidate row",
+   "expected": "1 row for ₹1,317.55",
+   "observed": {
+    "rows": [],
+    "ocr_amount_line": "41,317.55"
+   }
+  },
+  {
+   "id": "O5",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "phone-size statement with 30 distinct debits: none blocked as duplicates",
+   "expected": "0 blocked",
+   "observed": {
+    "rows": 30,
+    "blocked_as_duplicate": 11,
+    "refs_used": [
+     "ST-0001"
+    ]
+   }
+  },
+  {
+   "id": "O6",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "batch with a 19.7 MP scrolling statement (under the 20 MP limit) still returns rows",
+   "expected": "200 with rows",
+   "observed": {
+    "megapixels": 19.7,
+    "ocr_status": 200,
+    "ocr_seconds": 16.6,
+    "ocr_chars": 23639,
+    "extract_status": 400,
+    "message": "Could not read the input. Use PNG, JPEG or WebP under 20 megapixels."
+   }
+  }
+ ],
+ "ocr_matrix": {
+  "screenshots": 576,
+  "seconds": 81,
+  "fonts": [
+   "DejaVu Sans",
+   "Roboto (Android UI)",
+   "Noto Sans"
+  ],
+  "by_prefix": {
+   "INR": {
+    "correct": 96,
+    "silent-wrong": 72,
+    "missed": 24
+   },
+   "Rs.": {
+    "correct": 88,
+    "silent-wrong": 69,
+    "missed": 35
+   },
+   "₹": {
+    "missed": 192
+   }
+  },
+  "by_template_non_rupee": {
+   "label line": {
+    "correct": 183,
+    "silent-wrong": 1,
+    "missed": 8
+   },
+   "sentence ending in \".\"": {
+    "silent-wrong": 140,
+    "missed": 51,
+    "correct": 1
+   }
+  },
+  "by_font": {
+   "DejaVu Sans": {
+    "correct": 64,
+    "silent-wrong": 48,
+    "missed": 80
+   },
+   "Roboto (Android UI)": {
+    "correct": 56,
+    "silent-wrong": 45,
+    "missed": 91
+   },
+   "Noto Sans": {
+    "correct": 64,
+    "silent-wrong": 48,
+    "missed": 80
+   }
+  },
+  "by_degrade": {
+   "clean PNG": {
+    "correct": 96,
+    "silent-wrong": 72,
+    "missed": 120
+   },
+   "phone JPEG 0.7x q55": {
+    "correct": 88,
+    "silent-wrong": 69,
+    "missed": 131
+   }
+  }
+ },
+ "ocr_silent_wrong_examples": [
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "1,317.55",
+   "outcome": "silent-wrong",
+   "values": [
+    "1.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 1,317.55."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "2,450.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "2.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 2,450.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "12,999.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "12.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 12,999.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "1,00,000.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "100.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 1,00,000.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "8,640.50",
+   "outcome": "silent-wrong",
+   "values": [
+    "8.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 8,640.50."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "clean PNG",
+   "amount": "3,005.50",
+   "outcome": "silent-wrong",
+   "values": [
+    "3.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 3,005.50."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "1,317.55",
+   "outcome": "silent-wrong",
+   "values": [
+    "1.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 1,317.55."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "2,450.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "2.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 2,450.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "12,999.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "12.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 12,999.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "1,00,000.00",
+   "outcome": "silent-wrong",
+   "values": [
+    "100.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 1,00,000.00."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "8,640.50",
+   "outcome": "silent-wrong",
+   "values": [
+    "8.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 8,640.50."
+  },
+  {
+   "font": "DejaVu Sans",
+   "prefix": "INR",
+   "template": "sentence ending in \".\"",
+   "size": "28px",
+   "degrade": "phone JPEG 0.7x q55",
+   "amount": "3,005.50",
+   "outcome": "silent-wrong",
+   "values": [
+    "3.00"
+   ],
+   "kinds": [
+    "unclassified"
+   ],
+   "ocr_line": "Your account was debited by INR 3,005.50."
+  }
+ ]
+}

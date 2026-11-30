@@ -1,0 +1,446 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "generated": "2026-11-30",
+  "tesseract": "tesseract 5.3.4"
+ },
+ "counts": {
+  "PASS": 8,
+  "FAIL": 18,
+  "INFO": 4
+ },
+ "checks": [
+  {
+   "id": "H1",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/ocr truncated PNG (first half, e.g. partially synced file): client gets an HTTP error response",
+   "expected": "4xx JSON error (or 200 with partial text)",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.01
+   }
+  },
+  {
+   "id": "H2",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/ocr PNG cut after 100 bytes: client gets an HTTP error response",
+   "expected": "4xx JSON error (or 200 with partial text)",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H3",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/ocr PNG with corrupt image data (valid CRC): client gets an HTTP error response",
+   "expected": "4xx JSON error (or 200 with partial text)",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H4",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/ocr truncated JPEG (60%): client gets an HTTP error response",
+   "expected": "4xx JSON error (or 200 with partial text)",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H5",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/ocr 30 MP image is rejected (UI and README promise \"under 20 megapixels\")",
+   "expected": 400,
+   "observed": {
+    "status": 200,
+    "body": {
+     "text": ""
+    },
+    "bytes": 12,
+    "secs": 0.74
+   }
+  },
+  {
+   "id": "H6",
+   "status": "PASS",
+   "severity": "low",
+   "check": "/ocr 41 MP image is rejected",
+   "expected": 400,
+   "observed": {
+    "status": 400,
+    "body": "Could not read the input. Use PNG, JPEG or WebP under 20 megapixels.",
+    "bytes": 81,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H7",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/ocr PNG with transparent background and dark text is read",
+   "expected": "text containing 1,317.55",
+   "observed": {
+    "status": 200,
+    "body": {
+     "text": ""
+    },
+    "bytes": 12,
+    "secs": 0.07
+   }
+  },
+  {
+   "id": "H8",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/ocr 0-byte file gets an accurate message",
+   "expected": "not \"under 10 MB\"",
+   "observed": {
+    "status": 413,
+    "body": "Choose an image under 10 MB.",
+    "bytes": 41,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H9",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/extract deeply nested JSON returns 400, not an OCR outage message",
+   "expected": 400,
+   "observed": {
+    "status": 503,
+    "body": "OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image.",
+    "bytes": 127,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H10",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/extract with \"application/json; charset=utf-8\" is not a 404",
+   "expected": "200 or 415",
+   "observed": {
+    "status": 404,
+    "body": "Not found.",
+    "bytes": 23,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H11",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/extract: one OCR text over 20,000 chars does not sink the whole batch",
+   "expected": "rows for a.png, or a message naming long.png",
+   "observed": {
+    "status": 400,
+    "body": "Could not read the input. Use PNG, JPEG or WebP under 20 megapixels.",
+    "bytes": 81,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H12",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/extract tolerates an unpaired surrogate in a file name (possible on Windows)",
+   "expected": 200,
+   "observed": {
+    "status": 400,
+    "body": "Could not read the input. Use PNG, JPEG or WebP under 20 megapixels.",
+    "bytes": 81,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "H13",
+   "status": "PASS",
+   "severity": "high",
+   "check": "DNS-rebinding Host and cross-site Origin are refused",
+   "expected": "403, 403",
+   "observed": [
+    403,
+    403
+   ]
+  },
+  {
+   "id": "H14",
+   "status": "PASS",
+   "severity": "low",
+   "check": "/ocr over 10 MB returns 413 even though the body is not read",
+   "expected": 413,
+   "observed": {
+    "status": 413,
+    "body": "Choose an image under 10 MB.",
+    "bytes": 41,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "M1",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "TESSERACT_CMD points to a missing file (typo in README step 4): user gets the setup help message",
+   "expected": "503 \"Check that Tesseract...\"",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.04
+   }
+  },
+  {
+   "id": "M2",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "TESSERACT_CMD points to the install folder, not the .exe: user gets the setup help message",
+   "expected": "503 \"Check that Tesseract...\"",
+   "observed": {
+    "status": "NO RESPONSE",
+    "secs": 0.04
+   }
+  },
+  {
+   "id": "M3",
+   "status": "PASS",
+   "severity": "medium",
+   "check": "Tesseract present but English data missing: user gets the setup help message",
+   "expected": "503 \"Check that Tesseract...\"",
+   "observed": {
+    "status": 503,
+    "body": "OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image.",
+    "bytes": 127,
+    "secs": 0.04
+   }
+  },
+  {
+   "id": "M4",
+   "status": "PASS",
+   "severity": "medium",
+   "check": "Tesseract not installed / not on PATH: user gets the setup help message",
+   "expected": "503 \"Check that Tesseract...\"",
+   "observed": {
+    "status": 503,
+    "body": "OCR unavailable or timed out. Check that Tesseract and its English language pack are installed, or crop the image.",
+    "bytes": 127,
+    "secs": 0.0
+   }
+  },
+  {
+   "id": "L1",
+   "status": "INFO",
+   "severity": "info",
+   "check": "/extract throughput, 10 documents per request, sequential",
+   "expected": "measurement",
+   "observed": {
+    "concurrency": 1,
+    "requests": 200,
+    "codes": {
+     "200": 200
+    },
+    "requests_per_s": 834.3,
+    "p50_s": 0.001,
+    "p95_s": 0.001,
+    "max_s": 0.005
+   }
+  },
+  {
+   "id": "L2",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "/extract burst of 64 concurrent clients all get responses",
+   "expected": "all 200",
+   "observed": {
+    "concurrency": 64,
+    "requests": 300,
+    "codes": {
+     "200": 270,
+     "ConnectionResetError": 30
+    },
+    "requests_per_s": 232.7,
+    "p50_s": 0.008,
+    "p95_s": 1.031,
+    "max_s": 1.26
+   }
+  },
+  {
+   "id": "L3.1",
+   "status": "PASS",
+   "severity": "high",
+   "check": "/ocr 1 concurrent requests, default environment",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 1,
+    "requests": 8,
+    "codes": {
+     "200": 8
+    },
+    "requests_per_s": 5.1,
+    "p50_s": 0.184,
+    "p95_s": 0.221,
+    "max_s": 0.274
+   }
+  },
+  {
+   "id": "L3.2",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "/ocr 2 concurrent requests, default environment",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 2,
+    "requests": 6,
+    "codes": {
+     "503": 6
+    },
+    "requests_per_s": 0.0,
+    "p50_s": 40.071,
+    "p95_s": 40.075,
+    "max_s": 40.083
+   }
+  },
+  {
+   "id": "L3.4",
+   "status": "FAIL",
+   "severity": "high",
+   "check": "/ocr 4 concurrent requests, default environment",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 4,
+    "requests": 8,
+    "codes": {
+     "503": 6,
+     "200": 2
+    },
+    "requests_per_s": 0.1,
+    "p50_s": 40.086,
+    "p95_s": 40.1,
+    "max_s": 40.103
+   }
+  },
+  {
+   "id": "L4.1",
+   "status": "INFO",
+   "severity": "info",
+   "check": "/ocr 1 concurrent requests, OMP_THREAD_LIMIT=1 (control)",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 1,
+    "requests": 8,
+    "codes": {
+     "200": 8
+    },
+    "requests_per_s": 4.9,
+    "p50_s": 0.196,
+    "p95_s": 0.23,
+    "max_s": 0.265
+   }
+  },
+  {
+   "id": "L4.2",
+   "status": "INFO",
+   "severity": "info",
+   "check": "/ocr 2 concurrent requests, OMP_THREAD_LIMIT=1 (control)",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 2,
+    "requests": 6,
+    "codes": {
+     "200": 6
+    },
+    "requests_per_s": 8.9,
+    "p50_s": 0.188,
+    "p95_s": 0.196,
+    "max_s": 0.3
+   }
+  },
+  {
+   "id": "L4.4",
+   "status": "INFO",
+   "severity": "info",
+   "check": "/ocr 4 concurrent requests, OMP_THREAD_LIMIT=1 (control)",
+   "expected": "all 200, p95 < 10 s",
+   "observed": {
+    "concurrency": 4,
+    "requests": 8,
+    "codes": {
+     "200": 8
+    },
+    "requests_per_s": 15.0,
+    "p50_s": 0.196,
+    "p95_s": 0.262,
+    "max_s": 0.327
+   }
+  },
+  {
+   "id": "L5",
+   "status": "PASS",
+   "severity": "medium",
+   "check": "no Tesseract processes left behind after timeouts",
+   "expected": 0,
+   "observed": 0
+  },
+  {
+   "id": "L6",
+   "status": "FAIL",
+   "severity": "low",
+   "check": "200 stalled uploads are timed out by the server within 10 s",
+   "expected": "connections closed by server",
+   "observed": {
+    "still_open": 200,
+    "server_during": {
+     "threads": 201,
+     "fds": 204,
+     "rss_mb": 82,
+     "peak_rss_mb": 113
+    }
+   }
+  },
+  {
+   "id": "L7",
+   "status": "FAIL",
+   "severity": "medium",
+   "check": "/extract work is bounded for a 20,000-char single-line document",
+   "expected": "response < 10 MB and < 3 s",
+   "observed": {
+    "status": 200,
+    "request_kb": 20.0,
+    "response_mb": 151.6,
+    "seconds": 7.5,
+    "server_peak_rss_mb": 509
+   }
+  },
+  {
+   "id": "L8",
+   "status": "PASS",
+   "severity": "medium",
+   "check": "150 sequential OCR + extract calls: no thread/FD growth",
+   "expected": "threads and fds not above the starting values",
+   "observed": {
+    "before": {
+     "threads": 1,
+     "fds": 4,
+     "rss_mb": 92,
+     "peak_rss_mb": 536
+    },
+    "after": {
+     "threads": 1,
+     "fds": 4,
+     "rss_mb": 93,
+     "peak_rss_mb": 536
+    }
+   }
+  }
+ ],
+ "note": "Synthetic inputs only. OCR concurrency results depend on CPU count and on whether the Tesseract build uses OpenMP."
+}
