@@ -1,0 +1,12 @@
+{
+ "checkout.png":[["1230.00","component",null,false],["70.00","component",null,false],["1300.00","estimate",null,false]],
+ "bank.png":[["1317.55","posted_debit","2026-11-24",false]],
+ "overlap.png":[["1317.55","posted_debit",null,true]],
+ "partial.png":[["780.20","posted_debit",null,false]],
+ "schedule.png":[["3005.50","estimate",null,false],["177.00","estimate",null,false]],
+ "refund.png":[["405.00","posted_credit","2026-11-25",false]],
+ "pending.png":[["980.00","unclassified",null,false]],
+ "split.png":[["3120.19","posted_debit","2026-11-26",false],["5110.40","unclassified",null,false]],
+ "multivalue.png":[["400.00","component",null,false],["600.00","component",null,false]],
+ "dark.png":[["71.09","posted_debit","2026-11-27",false]]
+}

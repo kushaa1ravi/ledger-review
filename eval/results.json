@@ -1,0 +1,208 @@
+{
+  "data": "Synthetic only. Key read after both systems output predictions. No human timing measured.",
+  "screenshots": 10,
+  "expected_candidates": 15,
+  "ocr_wall_seconds_total": 3.749,
+  "ocr_wall_seconds_median": 0.343,
+  "parse_wall_seconds": 0.007,
+  "heuristic_baseline": {
+    "metrics": {
+      "missed_or_extra_rows": 0,
+      "wrong_amount": 0,
+      "wrong_type": 9,
+      "fabricated_or_wrong_date": 9,
+      "missing_visible_date": 0,
+      "unblocked_duplicate": 1,
+      "false_duplicate": 0,
+      "unsafe_posted": 3,
+      "exact_candidate_rows": 4,
+      "invalid_posted_total": true
+    },
+    "discrepancies": [
+      {
+        "document": "checkout.png",
+        "expected": [
+          "1230.00",
+          "component",
+          null,
+          false
+        ],
+        "actual": [
+          "1230.00",
+          "unclassified",
+          "2026-11-21",
+          false
+        ]
+      },
+      {
+        "document": "checkout.png",
+        "expected": [
+          "70.00",
+          "component",
+          null,
+          false
+        ],
+        "actual": [
+          "70.00",
+          "unclassified",
+          "2026-11-21",
+          false
+        ]
+      },
+      {
+        "document": "checkout.png",
+        "expected": [
+          "1300.00",
+          "estimate",
+          null,
+          false
+        ],
+        "actual": [
+          "1300.00",
+          "posted_debit",
+          "2026-11-21",
+          false
+        ]
+      },
+      {
+        "document": "overlap.png",
+        "expected": [
+          "1317.55",
+          "posted_debit",
+          null,
+          true
+        ],
+        "actual": [
+          "1317.55",
+          "posted_debit",
+          null,
+          false
+        ]
+      },
+      {
+        "document": "schedule.png",
+        "expected": [
+          "3005.50",
+          "estimate",
+          null,
+          false
+        ],
+        "actual": [
+          "3005.50",
+          "posted_debit",
+          "2026-11-19",
+          false
+        ]
+      },
+      {
+        "document": "schedule.png",
+        "expected": [
+          "177.00",
+          "estimate",
+          null,
+          false
+        ],
+        "actual": [
+          "177.00",
+          "unclassified",
+          "2026-11-19",
+          false
+        ]
+      },
+      {
+        "document": "refund.png",
+        "expected": [
+          "405.00",
+          "posted_credit",
+          "2026-11-25",
+          false
+        ],
+        "actual": [
+          "405.00",
+          "unclassified",
+          "2026-11-25",
+          false
+        ]
+      },
+      {
+        "document": "pending.png",
+        "expected": [
+          "980.00",
+          "unclassified",
+          null,
+          false
+        ],
+        "actual": [
+          "980.00",
+          "unclassified",
+          "2026-11-25",
+          false
+        ]
+      },
+      {
+        "document": "split.png",
+        "expected": [
+          "5110.40",
+          "unclassified",
+          null,
+          false
+        ],
+        "actual": [
+          "5110.40",
+          "posted_debit",
+          "2026-11-26",
+          false
+        ]
+      },
+      {
+        "document": "multivalue.png",
+        "expected": [
+          "400.00",
+          "component",
+          null,
+          false
+        ],
+        "actual": [
+          "400.00",
+          "unclassified",
+          "2026-11-23",
+          false
+        ]
+      },
+      {
+        "document": "multivalue.png",
+        "expected": [
+          "600.00",
+          "component",
+          null,
+          false
+        ],
+        "actual": [
+          "600.00",
+          "unclassified",
+          "2026-11-23",
+          false
+        ]
+      }
+    ],
+    "candidate_net_posted_inr": 16022.48,
+    "expected_net_posted_inr": 4884.03
+  },
+  "review_first_v1": {
+    "metrics": {
+      "missed_or_extra_rows": 0,
+      "wrong_amount": 0,
+      "wrong_type": 0,
+      "fabricated_or_wrong_date": 0,
+      "missing_visible_date": 0,
+      "unblocked_duplicate": 0,
+      "false_duplicate": 0,
+      "unsafe_posted": 0,
+      "exact_candidate_rows": 15,
+      "invalid_posted_total": false
+    },
+    "discrepancies": [],
+    "candidate_net_posted_inr": 4884.03,
+    "expected_net_posted_inr": 4884.03
+  }
+}

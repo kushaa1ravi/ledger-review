@@ -1,0 +1,6 @@
+{
+ "no-prefix.png":[["820.10","posted_debit","2026-11-28",false]],
+ "tight-crop.png":[["350.15","unclassified",null,false]],
+ "equal-no-refs.png":[["95.00","posted_debit","2026-11-28",false],["95.00","posted_debit","2026-11-28",false]],
+ "no-date.png":[["68.00","posted_debit",null,false]]
+}
