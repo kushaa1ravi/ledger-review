@@ -104,7 +104,7 @@ def extract(doc, legacy=False):
             if not date: warnings.append('Date unknown')
             if not code: warnings.append('Reference unknown')
             if kind=='unclassified': warnings.append('Posting status not established')
-            rows.append(dict(source=source, label=label, currency='INR' if currency_evidence == 'visible' else '', currency_evidence=currency_evidence, value=f'{abs(amount):.2f}', kind=kind,
+            rows.append(dict(source=source, source_line=i, source_text=line, label=label, currency='INR' if currency_evidence == 'visible' else '', currency_evidence=currency_evidence, value=f'{abs(amount):.2f}', kind=kind,
                 date=date, ref=code, provenance='visible', warning='; '.join(warnings), state='pending',
                 merchant=fields.get('merchant',''), order_id=fields.get('order_id','')))
     return {'fields':fields,'field_sources':field_sources,'rows':rows}
@@ -112,7 +112,11 @@ def extract(doc, legacy=False):
 def batch(docs,legacy=False):
     details=[extract(d,legacy=legacy) for d in docs]
     rows=[r for d in details for r in d['rows']]
+    for i, detail in enumerate(details):
+        for r in detail['rows']:
+            r['document_index'] = i
     if not legacy:
+        row_indices = {id(r): i for i, r in enumerate(rows)}
         # Shared merchant/date/amount across uploads is a prompt for review,
         # not proof. In particular, identical lines can both be real in one statement.
         seen_refs, weak_groups = {}, {}
@@ -133,6 +137,8 @@ def batch(docs,legacy=False):
                     if first is not None:
                         r['warning'] = '; '.join(filter(None, [r['warning'], 'Matching transaction reference']))
                         r['state'] = 'duplicate'
+                        r['match_review'] = {'type': 'reference', 'row_index': row_indices[id(first)]}
+                        first.setdefault('match_review', {'type': 'reference', 'row_index': row_indices[id(r)]})
                         if 'Repeated reference' not in first['warning']:
                             first['warning'] = '; '.join(filter(None, [first['warning'], 'Repeated reference; confirm one charge']))
                     else:
@@ -142,8 +148,12 @@ def batch(docs,legacy=False):
         for group in weak_groups.values():
             if len({doc_index for doc_index, _ in group}) < 2:
                 continue
-            for _, r in group:
+            first_doc, first = group[0]
+            other = next(r for index, r in group if index != first_doc)
+            for doc_index, r in group:
                 r['needs_duplicate_review'] = True
+                r['match_review'] = {'type': 'overlap',
+                                     'row_index': row_indices[id(other if doc_index == first_doc else first)]}
                 note = 'Similar payment in another screenshot; check originals before confirming'
                 r['warning'] = '; '.join(filter(None, [r['warning'], note]))
     return {'rows':rows,'documents':[dict(name=d['name'],text=d['text'],**{k:v for k,v in details[i].items() if k!='rows'}) for i,d in enumerate(docs)]}
