@@ -80,3 +80,54 @@ with sync_playwright() as p:
     weak.get_by_role('button',name='Confirm row').click()
     expect(page.locator('#out')).to_have_value(re.compile('Net posted outflow: ₹27.55'))
     print('PASS: bare amount blocked until INR confirmation; legitimate equal rows both export; cross-screenshot matches require acknowledgement.')
+
+# Evidence cards must link to the actual successful uploads, not file names
+# guessed from OCR. Exercise the same actions and layout at both widths.
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None,args=['--no-sandbox'])
+    for width in (390,1280):
+        page=browser.new_page(viewport={'width':width,'height':900})
+        page.goto('http://127.0.0.1:8765')
+        page.locator('#files').set_input_files([str(HERE/'screenshots'/n) for n in ['bank.png','overlap.png','no-prefix.png']])
+        page.get_by_role('button',name='Extract and review').click()
+        expect(page.locator('#rows article')).to_have_count(3,timeout=35000)
+        first,dup,bare=[page.locator('#rows article').nth(i) for i in range(3)]
+        panel=dup.get_by_role('complementary',name='Check the source')
+        expect(panel.get_by_text('Matching reference BZ-7102',exact=False)).to_be_visible()
+        expect(panel.get_by_text(re.compile(r'OCR line \d+: Posted card debit'))).to_have_count(2)
+        for path in ['overlap.png','bank.png']:
+            image=panel.get_by_role('img',name='Original screenshot: '+path)
+            image.scroll_into_view_if_needed()
+            expect(image).to_be_visible()
+            page.wait_for_function('(alt)=>[...document.images].some(i=>i.alt===alt&&i.naturalWidth>0)',arg='Original screenshot: '+path)
+        assert panel.get_by_role('link',name='Open original image').count()==2
+
+        initial=panel.bounding_box()
+        fields=dup.locator('.row-editor').bounding_box()
+        if width==390:
+            assert initial['y']+initial['height']<=fields['y'] and abs(initial['x']-fields['x'])<3
+        else:
+            assert fields['x']+fields['width']<=initial['x'] and abs(initial['y']-fields['y'])<3
+        assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+
+        first.get_by_role('button',name='Confirm row').click()
+        dup.get_by_role('button',name='Confirm as distinct').click()
+        expect(dup.locator('p').last).to_contain_text('matching posted row')
+        dup.get_by_role('button',name='Exclude').click()
+        expect(dup.locator('strong')).to_contain_text('Excluded')
+        expect(bare.get_by_text('no visible INR, Rs or ₹ marker',exact=False)).to_be_visible()
+        expect(bare.get_by_role('img',name='Original screenshot: no-prefix.png')).to_be_visible()
+        bare.get_by_role('button',name='Edit row').click()
+        expect(bare.get_by_label('Description')).to_be_focused()
+        bare.get_by_label('Description').fill('Reviewed demo debit')
+        bare.get_by_role('button',name='Confirm row').click()
+        expect(bare.locator('p').last).to_contain_text('Verify the currency')
+        bare.get_by_role('checkbox',name='I verified this amount is in INR').check()
+        bare.get_by_role('button',name='Confirm row').click()
+        expect(page.locator('#out')).to_have_value(re.compile(r'Net posted outflow: ₹2137.65'))
+        expect(page.locator('#out')).to_have_value(re.compile('Reviewed demo debit'))
+
+        page.get_by_role('button',name='Try synthetic example').click()
+        expect(page.locator('#rows article').last.get_by_text('No image in this demo',exact=False)).to_have_count(2)
+        page.close()
+    print('PASS: flagged-row source evidence, duplicate comparison, edit and exclude, and guarded export at 390px and 1280px.')
