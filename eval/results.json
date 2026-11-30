@@ -2,9 +2,9 @@
   "data": "Synthetic only. Key read after both systems output predictions. No human timing measured.",
   "screenshots": 10,
   "expected_candidates": 15,
-  "ocr_wall_seconds_total": 3.749,
-  "ocr_wall_seconds_median": 0.343,
-  "parse_wall_seconds": 0.007,
+  "ocr_wall_seconds_total": 3.367,
+  "ocr_wall_seconds_median": 0.313,
+  "parse_wall_seconds": 0.006,
   "heuristic_baseline": {
     "metrics": {
       "missed_or_extra_rows": 0,
@@ -188,7 +188,7 @@
     "candidate_net_posted_inr": 16022.48,
     "expected_net_posted_inr": 4884.03
   },
-  "review_first_v1": {
+  "review_first_v2": {
     "metrics": {
       "missed_or_extra_rows": 0,
       "wrong_amount": 0,
