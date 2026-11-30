@@ -19,6 +19,14 @@
 
 **Iteration.** The baseline showed why adding a generic document date to each row was unsafe. The revised rules preserve the source role of a date, separate estimates from posted entries, and put likely duplicates into a blocked review state. An elapsed-time control supports a future review-time study, but OCR runtime is not human time saved.
 
-**Stress test.** On four additional fictional screenshots, 3 of 5 expected candidates matched exactly. A debit without a visible currency marker was missed, and two legitimate equal-value debits without unique references triggered one false duplicate. This is why the app needs manual entry and source review, even when the core benchmark is clean.
+**Stress retest.** The first release matched 3 of 5 candidates on four additional fictional screenshots. It missed a posted debit without a currency marker and falsely blocked one of two equal debits without references. The next iteration recovers a clearly labeled value as a candidate without assuming the currency, and requires the reviewer to verify INR before export. Equal debits in a single statement remain individually reviewable; a similar payment in a different screenshot asks for an explicit overlap check.
+
+| Synthetic set | First release | Reliability update |
+|---|---:|---:|
+| Core, 10 screenshots | 15/15 | 15/15 |
+| Original stress, 4 screenshots | 3/5 | 5/5 |
+| New holdout, 10 screenshots | 4/7 | 7/7 |
+
+The stress set was used to guide the fix and is now a regression test. The new holdout was specified before the rule changes: it checks foreign-currency lookalikes, unrelated decimals, repeated references with conflicting evidence, and cross-screenshot matches without a reference. Row scores count amount, type, date and duplicate state; the browser test separately verifies that an unresolved currency cannot enter the INR export.
 
 **Limits and next decision.** This is a small synthetic pilot, not a real-world accuracy or savings claim. A Chromium smoke test verified actual image upload, review and Markdown download. No real bank data was included and no human time comparison was measured. Recheck on redacted, unseen screenshots from multiple real apps. Run a manual versus OCR-plus-review crossover using comparable screenshots. Launch only if there are no critical errors in the reviewed output and total review time falls. Use missed rows and edit counts to decide what to improve first.
