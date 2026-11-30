@@ -28,16 +28,27 @@ function renderRows(){
    const box=node('article',undefined,'row');box.dataset.state=r.state;
    box.append(node('strong',String(i+1).padStart(2,'0')+' · '+({pending:'Needs review',accepted:'Confirmed',duplicate:'Possible duplicate · blocked',excluded:'Excluded'}[r.state])));
    const grid=node('div',undefined,'row-grid');
-   for(const [l,k,o] of [['Description','label'],['Amount (INR)','value'],['Evidence type','kind',kinds],['Date','date'],['Reference','ref']])
+   for(const [l,k,o] of [['Description','label'],[r.currency_evidence==='needs_confirmation'?'Amount (currency unverified)':'Amount (INR)','value'],['Evidence type','kind',kinds],['Date','date'],['Reference','ref']])
      grid.append(control(l,k,r,o,v=>{if(r[k]!==v){r[k]=v;r.provenance='user-confirmed edit';if(r.state==='accepted'){r.state='pending';box.dataset.state=r.state;box.firstChild.textContent=String(i+1).padStart(2,'0')+' · Needs review';}update();}}));
    box.append(grid,node('p',r.source,'evidence'));if(r.warning)box.append(node('p',r.warning,'warn'));
    const actions=node('div',undefined,'inline'),accept=node('button',r.state==='duplicate'?'Confirm as distinct':'Confirm row'),remove=node('button','Exclude');
+   let currencyCheck;
+   if(r.currency_evidence==='needs_confirmation'){
+     const lab=node('label',' I verified this amount is in INR'), field=node('input');
+     field.type='checkbox';field.checked=Boolean(r.currency_confirmed);
+     lab.prepend(field);box.append(lab);currencyCheck=field;
+   }
    const rowErrors=node('p',undefined,'warn');rowErrors.setAttribute('aria-live','polite');
    accept.onclick=()=>{if(cents(r.value)===null||!r.label.trim()){rowErrors.textContent='Enter a valid amount and description before confirming.';return;}
-     if(r.kind.startsWith('posted_')&&rows.some((q,j)=>j!==i&&q.state==='accepted'&&q.kind===r.kind&&cents(q.value)===cents(r.value)&&(
-       (r.ref.trim()&&r.ref.trim().toLowerCase()===q.ref.trim().toLowerCase())||(!r.ref.trim()&&!q.ref.trim()&&r.date&&r.date===q.date&&r.merchant&&r.merchant.toLowerCase()===q.merchant.toLowerCase())))){
+     if(currencyCheck&&!currencyCheck.checked){rowErrors.textContent='Verify the currency against the original before confirming this INR row.';return;}
+     if(r.kind.startsWith('posted_')&&r.ref.trim()&&rows.some((q,j)=>j!==i&&q.state==='accepted'&&q.kind===r.kind&&cents(q.value)===cents(r.value)&&
+       r.ref.trim().toLowerCase()===q.ref.trim().toLowerCase()&&
+       (!r.date||!q.date||q.date===r.date)&&
+       (!r.merchant||!q.merchant||r.merchant.trim().toLowerCase()===q.merchant.trim().toLowerCase()))){
        rowErrors.textContent='A matching posted row is already confirmed. Verify and distinguish the references before confirming both.';return;}
      if(r.state==='duplicate'&&!window.confirm('Verify that this represents a distinct transaction before confirming. Continue?'))return;
+     if(r.needs_duplicate_review&&!window.confirm('A similar payment appears in another screenshot. Confirm only if you checked that this is not an overlap.'))return;
+     if(currencyCheck){r.currency_confirmed=true;r.provenance=r.provenance.replace(/; INR user-confirmed$/, '')+'; INR user-confirmed';}
      r.state='accepted';renderRows();update();};
    remove.onclick=()=>{r.state='excluded';renderRows();update();};
    actions.append(accept,remove);box.append(actions,rowErrors);$('rows').append(box);
