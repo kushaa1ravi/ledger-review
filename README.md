@@ -2,17 +2,17 @@
 
 An AI-assisted portfolio prototype that runs locally for **Purchase Screenshot to Ledger (Markdown Handoff)**. It reads English-language INR purchase screenshots using Tesseract's OCR, then uses explicit rules to suggest ledger rows. No paid API, hosted model, account connection or external uploads. It does not post anything to your accounting system.
 
-## Start on the Galaxy Book5 (Windows)
+## Start on Windows
 
-1. Unzip the whole package into a folder. Reuse your installed Python 3.11; you don't need or use Chatterbox's environment.
+1. Clone this repository or download it as a ZIP and extract it. Install [Python 3.11](https://www.python.org/downloads/) from python.org if you don't have it. The start script runs `py -3.11`, so it needs Python 3.11 specifically and the `py` launcher that the python.org installer includes.
 2. Install [Tesseract OCR for Windows](https://github.com/tesseract-ocr/tesseract/releases) with the **English** language data. Or run this in PowerShell: `winget install --id tesseract-ocr.tesseract --exact`. Setup requires internet.
-3. Double-click **Start-Windows.cmd**. The first launch installs Pillow in a separate environment. Keep its window open and visit **http://127.0.0.1:8765** on that same computer.
-4. If Tesseract is installed in a nonstandard location, run the following in PowerShell from the extracted project folder with your actual path:
+3. Double-click **Start-Windows.cmd**. The first launch creates a `.venv` folder and installs Pillow into it, which needs internet. Keep its window open and visit **http://127.0.0.1:8765** on that same computer.
+4. If Tesseract is installed in a nonstandard location, run the following in PowerShell from the project folder with your actual path:
    ```powershell
    $env:TESSERACT_CMD = 'C:\Program Files\Tesseract-OCR\tesseract.exe'
    .\.venv\Scripts\python.exe app.py
    ```
-   If port 8765 is in use, add `--port 8766` and use the URL printed in the terminal. The Windows launcher is included but was not run on Windows for this delivery.
+   Start-Windows.cmd always uses port 8765. If that port is in use, run the `app.py` command above with `--port 8766` added and use the URL printed in the terminal. The Windows launcher hasn't been tested on a Windows machine yet.
 
 For Linux or macOS, install Tesseract with English data from your OS packages, then use `python -m venv .venv`, `source .venv/bin/activate`, `python -m pip install -r requirements.txt`, and `python app.py`. No GPU needed.
 
